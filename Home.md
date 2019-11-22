@@ -1,6 +1,6 @@
 Welcome to the zswui wiki!
 
-基于 React 技术栈 封装的 UI 组件库
+这是一个基于 React 技术栈 封装的 UI 组件库
 
 规划：先封装部分常用组件，然后用Typescript重写。
 
