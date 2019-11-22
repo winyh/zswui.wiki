@@ -1,5 +1,5 @@
 ### 新建目录 zswui
-1. 进入到zswui目录执行npm init命令初始化项目。根据提示信息填充将会生成的package.json文件。
+1. 进入到zswui目录执行npm init命令初始化项目。根据提示信息填充配置package.json文件。
 2. 在zswui目录下新建config目录，存放webpack配置。
 3. 在config文件夹下新建webpack.config.js打包配置文件。
 4. 新建README.md项目说明文件。
@@ -21,3 +21,47 @@ module: {
         ]
 }
 ```
+
+9. 安装 env-preset
+
+```
+npm install @babel/preset-env --save-dev
+```
+
+10. 安装编译jsx语法的库
+
+```
+npm install --save-dev @babel/preset-react
+```
+
+11. 根目录创建并配置.babelrc文件
+```
+{
+    "presets": [
+        "@babel/preset-env",
+        "@babel/preset-react"
+    ]
+}
+```
+
+12. 安装html-webpack-plugin, clean-webpack-plugin, extract-text-webpack-plugin插件，配置到webpack.config.js文件
+
+```
+npm install  html-webpack-plugin clean-webpack-plugin extract-text-webpack-plugin  --save-dev
+```
+
+13. 安装 react 相关的包
+
+```
+npm i react react-dom --save-dev
+```
+
+14. 安装 webpack-dev-server 作为本地开发环境
+```
+npm  i webpack-dev-server -g
+```
+
+15. 安装 sass, less处理库
+```
+npm install style-loader css-loader less-loader less  sass-loader node-sass --save-dev 
+``` 
