@@ -83,13 +83,15 @@ npm install style-loader css-loader less-loader less  sass-loader node-sass --sa
 14. devDependencies 开发环境依赖包记录。
 
 ### 发布到npm
-2.修改 version 版本号，npm 发布版本时，会向上叠加（v0.0.1 -> v0.0.2)。发布前不修改版本号会报错。
-3.执行 npm login 登录 npm 账户（需要先在官网注册npm账号）。
-4.执行 npm publish 发布最新版本。（发布成功后一般注册邮箱会收到发布版本的消息）。
+1. 修改 version 版本号，npm 发布版本时，会向上叠加（v0.0.1 -> v0.0.2)。发布前不修改版本号会报错。
+2. 执行 npm login 登录 npm 账户（需要先在官网注册npm账号）。
+3. 执行 npm publish 发布最新版本。（发布成功后一般注册邮箱会收到发布版本的消息）。
 
 ### FAQ
 Q1:Tapable.plugin is deprecated. Use new API on `.hooks` instead
-A:extract-text-webpack-plugin目前版本不支持webpack4, 解决办法：npm install extract-text-webpack-plugin@next
+
+A1:extract-text-webpack-plugin目前版本不支持webpack4, 解决办法：npm install extract-text-webpack-plugin@next
 
 Q2:npm publish 会报错
-A:可能原因：修改package.json文件，配置 "private": false 设置当前组件库为非私有的。
+
+A2:可能原因：修改package.json文件，配置 "private": false 设置当前组件库为非私有的。
