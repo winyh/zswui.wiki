@@ -65,3 +65,19 @@ npm  i webpack-dev-server -g
 ```
 npm install style-loader css-loader less-loader less  sass-loader node-sass --save-dev 
 ``` 
+
+### package.json 字段含义
+1. name 包名，如果有重名可以添加 scoped 前缀,例如（@winyh/zswui）
+2. verson 版本号，每次发布版本前需要递增修改版本号
+3. description 包简介。
+4. private 是否私有。一定要设置为 false
+5. main 项目入口。
+6. directorities 描述模块的结构,暂时可以忽略。
+7. scripts 执行脚本，可以在这里添加自定义的执行脚本。
+8. registory 仓库地址，设置代码所在仓库地址。
+9. keywords 关键字，设置仓库的关键字，方便检索。
+10. author 作者，可以输入作者名称。
+11. license 许可协议。
+12. bugs 提交地址。
+13. homepage 项目主页。
+14. devDependencies 开发环境依赖包记录。
