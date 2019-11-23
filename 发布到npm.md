@@ -66,6 +66,12 @@ npm  i webpack-dev-server -g
 npm install style-loader css-loader less-loader less  sass-loader node-sass --save-dev 
 ``` 
 
+16. 安装处理字体和图标svg|png 等文件的库
+配置项查看 package.json
+```
+npm install file-loader url-loader --save-dev
+```
+
 ### package.json 字段含义
 1. name 包名，如果有重名可以添加 scoped 前缀,例如（@winyh/zswui）
 2. verson 版本号，每次发布版本前需要递增修改版本号
@@ -86,6 +92,84 @@ npm install style-loader css-loader less-loader less  sass-loader node-sass --sa
 1. 修改 version 版本号，npm 发布版本时，会向上叠加（v0.0.1 -> v0.0.2)。发布前不修改版本号会报错。
 2. 执行 npm login 登录 npm 账户（需要先在官网注册npm账号）。
 3. 执行 npm publish 发布最新版本。（发布成功后一般注册邮箱会收到发布版本的消息）。
+
+
+### package.json
+```
+const HtmlWebpackPlugin = require('html-webpack-plugin');
+const { CleanWebpackPlugin } = require('clean-webpack-plugin');
+const ExtractTextPlugin = require("extract-text-webpack-plugin");
+const webpack = require('webpack');
+const path = require('path');
+
+module.exports = {
+    mode: 'development',
+    entry: path.join(__dirname, "../src/components/index.js"),
+    output: {
+        filename: 'zswui.js',
+        path: path.resolve(__dirname, '../lib'),
+        library: 'zswui',
+        libraryTarget: 'umd',
+    },
+    module: {
+        rules: [
+            {
+                test: /\.css$/,
+                use: ['style-loader', 'css-loader']
+            },
+            {
+                test: /\.less$/,
+                use: ExtractTextPlugin.extract({
+                    fallback: 'style-loader',
+                    use: ['css-loader', 'less-loader']
+                })
+            },
+            {
+                test: /\.scss$/,
+                use: ExtractTextPlugin.extract({
+                    fallback: 'style-loader',
+                    use: ['css-loader', 'sass-loader']
+                })
+            },
+            {
+                test: /\.(png|jpg|gif|svg)$/,
+                use: [
+                  {
+                    loader: 'url-loader',
+                    options: {
+                      limit: 8192
+                    }
+                  }
+                ]
+            },
+            {
+                test: /\.(png|jpg|gif|svg|woff|woff2|eot|otf|ttf)$/,
+                use: [
+                  {
+                    loader: 'file-loader',
+                    options: {}
+                  }
+                ]
+            },
+            {
+                test: /\.(js|jsx)$/,
+                exclude: /node_modules/,
+                loader: "babel-loader"
+            }
+        ],
+    },
+    plugins: [
+        new webpack.NamedModulesPlugin(),
+        new webpack.HotModuleReplacementPlugin(),
+        new ExtractTextPlugin('zswui.css'),
+        new CleanWebpackPlugin(),
+        new HtmlWebpackPlugin({
+            title: 'lib发布',
+            template: path.join(__dirname, '../public/index.html')
+        })
+    ]
+}
+```
 
 ### FAQ
 Q1:Tapable.plugin is deprecated. Use new API on `.hooks` instead
