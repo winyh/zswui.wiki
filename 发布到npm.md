@@ -72,6 +72,11 @@ npm install style-loader css-loader less-loader less  sass-loader node-sass --sa
 npm install file-loader url-loader --save-dev
 ```
 
+17. 安装 @babel/plugin-proposal-class-properties 解析 ES6 箭头函数
+```
+cnpm  i @babel/plugin-proposal-class-properties --save-dev
+```
+
 ### package.json 字段含义
 1. name 包名，如果有重名可以添加 scoped 前缀,例如（@winyh/zswui）
 2. verson 版本号，每次发布版本前需要递增修改版本号
