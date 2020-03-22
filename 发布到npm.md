@@ -44,7 +44,7 @@ npm install --save-dev @babel/preset-react
 }
 ```
 
-12. 安装html-webpack-plugin, clean-webpack-plugin, extract-text-webpack-plugin插件，配置到webpack.config.js文件
+12. 安装html-webpack-plugin, clean-webpack-plugin, extract-text-webpack-plugin(它会将所有的入口 chunk(entry chunks)中引用的 *.css，移动到独立分离的 CSS 文件)插件，配置到webpack.config.js文件
 
 ```
 npm install  html-webpack-plugin clean-webpack-plugin extract-text-webpack-plugin  --save-dev
